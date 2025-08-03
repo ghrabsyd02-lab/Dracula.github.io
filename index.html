@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المنصة العملية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <header class="bg-indigo-600 text-white py-4 shadow">
+    <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+      <div class="text-xl font-bold">منصة ثانوي تعليمية</div>
+      <div class="space-x-4">
+        <a href="index.html" class="hover:underline">الرئيسية</a>
+        <a href="lesson.html" class="hover:underline">الدرس 1</a>
+        <a href="#" id="userDisplay" class="hover:underline"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-12 max-w-4xl mx-auto px-4">
+    <section class="bg-white rounded shadow p-8 mb-8">
+      <h1 class="text-3xl font-bold mb-2">اتعلّم عمليًا بسهولة</h1>
+      <p class="text-gray-700 mb-4">
+        منصة تعليمية بسيطة للمرحلة الثانوية، تبدأ بالأساسيات وتطبقها بنفسك. سجل دخولك وابدأ الدرس الأول.
+      </p>
+      <div class="flex gap-4">
+        <a href="lesson.html" class="bg-indigo-600 text-white px-6 py-3 rounded hover:bg-indigo-700">ابدأ الدرس</a>
+        <a href="#" onclick="showLogin()" class="border border-indigo-600 text-indigo-600 px-6 py-3 rounded hover:bg-indigo-50">تسجيل/دخول</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة بسيطة لتسجيل الدخول -->
+  <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+    <div class="bg-white p-6 rounded shadow w-full max-w-sm">
+      <h2 class="text-xl font-bold mb-4">مرحبًا! اكتب اسمك</h2>
+      <input id="username" placeholder="اسم الطالب" class="w-full border p-2 rounded mb-3" />
+      <button onclick="login()" class="w-full bg-indigo-600 text-white py-2 rounded">دخول</button>
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+    function login() {
+      const u = document.getElementById('username').value.trim();
+      if (!u) return alert('اكتب اسمك');
+      localStorage.setItem('studentName', u);
+      document.getElementById('userDisplay').textContent = u;
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+    // عند التحميل رجّع الاسم لو موجود
+    const stored = localStorage.getItem('studentName');
+    if (stored) {
+      document.getElementById('userDisplay').textContent = stored;
+    }
+  </script>
+
+  <footer class="mt-12 bg-gray-800 text-gray-300 py-6">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <p>© 2025 منصة تعليمية ثانوي. كل الحقوق محفوظة.</p>
+    </div>
+  </footer>
+</body>
+</html>
